@@ -1,0 +1,16 @@
+{% extends 'base.html' %} {% block title %}Dashboard{% endblock %} {% block
+content %}
+<h1>Dashboard</h1>
+<p>Welcome {{ current_user.email }}.</p>
+<div>
+  <h2>Your Lists</h2>
+  <div
+    id="lists-container"
+    hx-get="/lists"
+    hx-trigger="load"
+    hx-target="#lists-container"
+  >
+    Loading lists...
+  </div>
+</div>
+{% endblock %}

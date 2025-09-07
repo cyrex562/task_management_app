@@ -1,0 +1,11 @@
+{% extends 'base.html' %} {% block title %}Lists{% endblock %} {% block content
+%}
+<h1>Your Lists</h1>
+<form hx-post="/lists/create" hx-target="#lists" hx-swap="innerHTML">
+  <input type="text" name="name" placeholder="New list name" required />
+  <button type="submit">Add</button>
+</form>
+<div id="lists" hx-get="/lists" hx-trigger="load" hx-target="#lists">
+  Loading...
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %} {% block title %}Views{% endblock %} {% block content
+%}
+<h1>Saved Views</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Definition</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for v in views %}
+    <tr>
+      <td>{{ v.name }}</td>
+      <td><pre>{{ v.definition|tojson }}</pre></td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="2"><em>No views</em></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<h2>Create</h2>
+<form method="post" action="/views/create">
+  <label>Name <input name="name" required /></label>
+  <label>Labels (comma) <input name="labels" /></label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

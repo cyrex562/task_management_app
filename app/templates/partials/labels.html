@@ -1,0 +1,29 @@
+<div class="labels">
+  <ul>
+    {% for label in labels %}
+    <li style="--color: {{ label.color or '#888' }}">
+      <span>{{ label.name }}</span>
+      <form
+        hx-post="/labels/{{ label.id }}/delete"
+        hx-target="closest .labels"
+        hx-swap="outerHTML"
+        style="display: inline"
+      >
+        <button type="submit">x</button>
+      </form>
+    </li>
+    {% else %}
+    <li><em>No labels</em></li>
+    {% endfor %}
+  </ul>
+  <form
+    hx-post="/labels/create"
+    hx-target="closest .labels"
+    hx-swap="outerHTML"
+    style="margin-top: 0.5rem"
+  >
+    <input type="text" name="name" placeholder="New label" required />
+    <input type="color" name="color" />
+    <button type="submit">Add</button>
+  </form>
+</div>

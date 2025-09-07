@@ -1,0 +1,59 @@
+<table class="tasks-table">
+  <thead>
+    <tr><th>Done</th><th>Title</th><th>Pri</th><th>Due</th><th>List</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for t in tasks %}
+    <tr class="task-row{% if t.completed %} completed{% endif %}">
+      <td>
+        <form hx-post="/tasks/{{ t.id }}/toggle" hx-target="closest tr" hx-swap="outerHTML">
+          <input type="checkbox" {% if t.completed %}checked{% endif %} onchange="this.form.submit()">
+        </form>
+      </td>
+      <td>
+        <form hx-post="/tasks/{{ t.id }}/edit" hx-target="closest tr" hx-swap="outerHTML">
+          <input type="text" name="title" value="{{ t.title }}" />
+        </form>
+      </td>
+      <td>
+        <form hx-post="/tasks/{{ t.id }}/edit" hx-target="closest tr" hx-swap="outerHTML">
+          <input type="number" min="1" max="9" name="priority" value="{{ t.priority }}" style="width:3em" />
+        </form>
+      </td>
+      <td>
+        <form hx-post="/tasks/{{ t.id }}/edit" hx-target="closest tr" hx-swap="outerHTML">
+          <input type="date" name="due_date" value="{{ t.due_date }}" />
+        </form>
+      </td>
+      <td>
+        <form hx-post="/tasks/{{ t.id }}/move" hx-target="closest tr" hx-swap="outerHTML">
+          <select name="list_id" onchange="this.form.submit()">
+            {% for l in lists %}
+              <option value="{{ l.id }}" {% if l.id == t.list_id %}selected{% endif %}>{{ l.name }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </td>
+      <td>
+        <form hx-post="/tasks/{{ t.id }}/delete" hx-target="closest tbody" hx-swap="outerHTML">
+          <button type="submit">✕</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6"><em>No tasks</em></td></tr>
+  {% endfor %}
+  <tr>
+    <td></td>
+    <td colspan="5">
+      <form hx-post="/tasks/create" hx-target="closest tbody" hx-swap="outerHTML" style="display:flex; gap:.5rem;">
+        <input type="hidden" name="list_id" value="{{ current_list_id }}" />
+        <input type="text" name="title" placeholder="New task title" required />
+        <input type="number" name="priority" min="1" max="9" value="5" />
+        <input type="date" name="due_date" />
+        <button type="submit">Add</button>
+      </form>
+    </td>
+  </tr>
+  </tbody>
+</table>

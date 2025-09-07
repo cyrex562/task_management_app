@@ -1,0 +1,18 @@
+{% extends 'base.html' %} {% block title %}Board{% endblock %} {% block content
+%}
+<h1>Kanban Board (Prototype)</h1>
+<div class="kanban-board">
+  {% for l in lists %}
+  <div class="kanban-column">
+    <h3><a href="/lists/{{ l.id }}">{{ l.name }}</a></h3>
+    <ul>
+      {% for t in tasks_by_list[l.id] %}
+      <li>{{ t.title }}</li>
+      {% else %}
+      <li><em>Empty</em></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

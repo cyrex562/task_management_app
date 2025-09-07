@@ -1,0 +1,23 @@
+<ul>
+  {% for l in lists %}
+  <li>
+    <form
+      hx-post="/lists/{{ l.id }}/rename"
+      hx-target="#lists"
+      hx-swap="innerHTML"
+      style="display: inline"
+    >
+      <input type="text" name="name" value="{{ l.name }}" />
+    </form>
+    <button
+      hx-post="/lists/{{ l.id }}/delete"
+      hx-target="#lists"
+      hx-swap="innerHTML"
+    >
+      Delete
+    </button>
+  </li>
+  {% else %}
+  <li>No lists yet.</li>
+  {% endfor %}
+</ul>
